@@ -1,0 +1,12 @@
+# nas-wiki — Vault 側設定（`nas_wiki init` で生成）
+# インベントリで上書きする場合は 99_System/config.yaml を編集
+
+inventory:
+  project_depth: 2
+  # 走査ルートから N 階層下を「1 プロジェクト」とする（例: Sample/SJ000-099/ProjName）
+
+ollama:
+  base_url: "http://127.0.0.1:11434"
+  model: "llama3.2"
+  max_file_bytes: 512000
+  max_sample_files: 12

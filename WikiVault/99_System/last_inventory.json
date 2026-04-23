@@ -1,0 +1,21 @@
+{
+  "scan_root": "C:\\Users\\mossa\\monju\\Sample",
+  "generated_at": "2026-04-23T15:45:34.565370+00:00",
+  "count": 1,
+  "projects": [
+    {
+      "project_id": "p8816e901269b5d28",
+      "source_key": "p8816e901269b5d28",
+      "source_path": "C:\\Users\\mossa\\monju\\Sample\\SJ000-099\\SJ000（テーマ名）",
+      "display_name": "SJ000（テーマ名）",
+      "file_count": 0,
+      "total_bytes": 0,
+      "mtime_max": "1970-01-01T00:00:00+00:00",
+      "mtime_min": "1970-01-01T00:00:00+00:00",
+      "ext_counts": {},
+      "hint_hits": [],
+      "rel_depth": 2,
+      "auto_score": 0.0
+    }
+  ]
+}
