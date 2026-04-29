@@ -31,6 +31,8 @@ def ensure_vault(vault: Path, *, force_config: bool = False) -> None:
         "20_Taxonomy/Tax-Tech",
         "20_Taxonomy/Tax-Dept",
         "20_Taxonomy/Tax-Client",
+        "30_Decisions",
+        "40_Learnings",
         "90_Templates",
         "99_System",
     )
@@ -49,7 +51,8 @@ def ensure_vault(vault: Path, *, force_config: bool = False) -> None:
             "---\n\n"
             "# Wiki トップ\n\n"
             "- [[00_Index/Projects|プロジェクト一覧]]\n"
-            "- [[20_Taxonomy/Dashboard|分類]]\n",
+            "- [[20_Taxonomy/Dashboard|分類]]（優先度・年度・ドメイン）\n"
+            "- [[99_System/VAULT_CONVENTIONS|Vault 運用規約]]\n",
             encoding="utf-8",
         )
 
@@ -63,7 +66,101 @@ def ensure_vault(vault: Path, *, force_config: bool = False) -> None:
             "status: closed\n"
             "priority: P2\n"
             "tags: [project]\n"
+            "domain: ''\n"
             "---\n",
+            encoding="utf-8",
+        )
+
+    tpl_evo = root / "90_Templates" / "Evolution.md"
+    if not tpl_evo.is_file():
+        tpl_evo.write_text(
+            "---\n"
+            'title: ""\n'
+            "type: evolution\n"
+            "domain: mech\n"
+            "status: draft\n"
+            "related_projects: []\n"
+            "tags: [evolution]\n"
+            "---\n\n"
+            "# （変遷タイトル）\n\n"
+            "## いつ・対象\n\n-\n\n"
+            "## 変更内容\n\n-\n\n"
+            "## 動機\n\n-\n\n"
+            "## 代替案と採用理由\n\n-\n\n"
+            "## ロールバック条件\n\n-\n\n"
+            "## 関連リンク\n\n"
+            "- プロジェクトノート:\n",
+            encoding="utf-8",
+        )
+
+    tpl_inc = root / "90_Templates" / "Incident.md"
+    if not tpl_inc.is_file():
+        tpl_inc.write_text(
+            "---\n"
+            'title: ""\n'
+            "type: incident\n"
+            "domain: cross\n"
+            'symptom_layer: ""\n'
+            'root_cause_layer: ""\n'
+            "related_projects: []\n"
+            "tags: [incident]\n"
+            "touched: []\n"
+            "---\n\n"
+            "# （事象タイトル）\n\n"
+            "## 症状・観測（symptom）\n\n"
+            "- **症状が見えたレイヤー**（symptom_layer 相当）:\n\n"
+            "## 根本原因（root cause）\n\n"
+            "- **根本原因のレイヤー**（root_cause_layer 相当）:\n\n"
+            "## 環境\n\n-\n\n"
+            "## 仮説と試したこと\n\n-\n\n"
+            "## 効いた打ち手\n\n-\n\n"
+            "## 再発防止\n\n-\n\n"
+            "## 関連リンク\n\n"
+            "- プロジェクトノート:\n",
+            encoding="utf-8",
+        )
+
+    tpl_dec = root / "90_Templates" / "Decision.md"
+    if not tpl_dec.is_file():
+        tpl_dec.write_text(
+            "---\n"
+            'title: ""\n'
+            "type: decision\n"
+            "domain: soft\n"
+            "status: draft\n"
+            "related_projects: []\n"
+            "tags: [decision]\n"
+            "---\n\n"
+            "# （決定の短いタイトル）\n\n"
+            "## 文脈\n\n-\n\n"
+            "## 決定\n\n-\n\n"
+            "## 結果（事後記入）\n\n-\n\n"
+            "## ステータス\n\n"
+            "- `draft` / `adopted` / `superseded`\n\n"
+            "## 関連リンク\n\n"
+            "- プロジェクトノート:\n",
+            encoding="utf-8",
+        )
+
+    conventions = root / "99_System" / "VAULT_CONVENTIONS.md"
+    if not conventions.is_file():
+        conventions.write_text(
+            "---\n"
+            "title: Vault 運用規約\n"
+            "tags: [nas-wiki, system]\n"
+            "---\n\n"
+            "**正本:** リポジトリ直下の `docs/VAULT_CONVENTIONS.md`（本ノートは Obsidian 内用のサマリ）。\n\n"
+            "## ドメイン（必須）\n\n"
+            "`domain`: **`mech`** | **`elec`** | **`soft`** | **`cross`**\n\n"
+            "- `cross` のときは `touched: [mech, elec]` など関係軸を推奨\n\n"
+            "## 置き場所\n\n"
+            "- **`30_Decisions`** — `type: decision`（軽量 ADR）\n"
+            "- **`40_Learnings`** — `type: evolution` または `type: incident`\n\n"
+            "## インシデント\n\n"
+            "本文に **観測した症状のレイヤー** と **根本原因のレイヤー** を分けて書く。\n"
+            "frontmatter に `symptom_layer` / `root_cause_layer` を短く入れてもよい。\n\n"
+            "## 一覧\n\n"
+            "`nas_wiki taxonomy` 実行後、[[20_Taxonomy/By_Domain]] でドメイン別一覧。\n",
             encoding="utf-8",
         )
 
@@ -74,8 +171,9 @@ def ensure_vault(vault: Path, *, force_config: bool = False) -> None:
             "title: 分類\n"
             "---\n\n"
             "# 分類\n\n"
-            "- [[20_Taxonomy/By_Priority|優先度別]]\n"
-            "- [[20_Taxonomy/By_Year|年度別]]\n"
+            "- [[20_Taxonomy/By_Priority|優先度別]]（プロジェクト）\n"
+            "- [[20_Taxonomy/By_Year|年度別]]（プロジェクト）\n"
+            "- [[20_Taxonomy/By_Domain|ドメイン別]]（30_Decisions／40_Learnings）\n"
             "- Tax-Year, Tax-Tech ノート（必要に応じて作成）\n",
             encoding="utf-8",
         )
